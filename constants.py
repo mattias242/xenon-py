@@ -1,0 +1,51 @@
+# Screen
+SCREEN_WIDTH = 800
+SCREEN_HEIGHT = 600
+
+# Colors (R, G, B)
+BACKGROUND = (10, 14, 26)           # Dark blue/black space
+PLAYER_TANK = (139, 115, 85)        # Brown/tan
+PLAYER_AIRCRAFT = (192, 192, 192)   # Silver/gray
+ENEMY_GROUND = (139, 0, 0)          # Dark red
+ENEMY_AIR = (0, 255, 255)           # Cyan
+ENEMY_MIXED = (255, 165, 0)         # Orange
+BULLET_PLAYER = (0, 191, 255)       # Bright blue
+BULLET_ENEMY = (255, 69, 0)         # Red-orange
+POWERUP_SPEED = (255, 255, 0)       # Yellow
+POWERUP_SHIELD = (0, 255, 0)        # Green
+POWERUP_WEAPON = (255, 0, 0)        # Red
+POWERUP_TRANSFORM = (0, 255, 255)   # Cyan
+UI_TEXT = (255, 255, 255)           # White
+PARTICLE_EXPLOSION = (255, 165, 0)  # Orange
+
+# Speeds (pixels per second)
+PLAYER_TANK_SPEED = 200
+PLAYER_AIRCRAFT_SPEED = 350
+ENEMY_GROUND_SPEED = 100
+ENEMY_AIR_SPEED = 150
+ENEMY_MIXED_SPEED = 125
+BULLET_SPEED = 400
+ENEMY_BULLET_SPEED = 200
+POWERUP_SPEED_VAL = 50
+
+# Game constants
+MAX_SHIELDS = 5
+INITIAL_SHIELDS = 3
+TRANSFORM_COOLDOWN = 3.0
+TANK_FIRE_RATE = 0.2
+AIRCRAFT_FIRE_RATE = 0.125
+INVULNERABLE_TIME = 1.5
+
+# Enemy spawn
+ENEMY_SPAWN_INTERVAL = 2.0
+POWERUP_SPAWN_INTERVAL = 15.0
+
+# Points
+POINTS_GROUND = 10
+POINTS_AIR = 15
+POINTS_MIXED = 12
+
+# Limits
+MAX_PLAYER_BULLETS = 30
+MAX_ENEMY_BULLETS = 50
+MAX_ENEMIES = 20

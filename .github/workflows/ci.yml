@@ -1,0 +1,82 @@
+name: Xenon CI/CD
+
+on:
+  push:
+    branches: [ main ]
+  pull_request:
+    branches: [ main ]
+
+jobs:
+  test:
+    name: Test and Validate
+    runs-on: ubuntu-latest
+
+    strategy:
+      matrix:
+        python-version: ['3.9', '3.10', '3.11', '3.12']
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Set up Python ${{ matrix.python-version }}
+      uses: actions/setup-python@v5
+      with:
+        python-version: ${{ matrix.python-version }}
+
+    - name: Cache pip packages
+      uses: actions/cache@v4
+      with:
+        path: ~/.cache/pip
+        key: ${{ runner.os }}-pip-${{ hashFiles('**/requirements.txt') }}
+        restore-keys: |
+          ${{ runner.os }}-pip-
+
+    - name: Install dependencies
+      run: |
+        python -m pip install --upgrade pip
+        pip install pygame
+        pip install pylint flake8
+
+    - name: Syntax check
+      run: |
+        python -m py_compile main.py
+        python -m py_compile game.py
+        python -m py_compile player.py
+        python -m py_compile enemy.py
+        python -m py_compile bullet.py
+        python -m py_compile particle.py
+        python -m py_compile constants.py
+
+    - name: Lint with flake8
+      run: |
+        # Stop the build if there are Python syntax errors or undefined names
+        flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
+        # Exit-zero treats all errors as warnings
+        flake8 . --count --exit-zero --max-complexity=10 --max-line-length=127 --statistics
+      continue-on-error: true
+
+    - name: Run import test
+      run: |
+        python -c "import pygame; import game; import player; import enemy; import bullet; import particle; import constants; print('All imports successful')"
+
+    - name: Display Python and Pygame versions
+      run: |
+        python --version
+        python -c "import pygame; print(f'Pygame version: {pygame.version.ver}')"
+
+  deploy-ready:
+    name: Mark as Deploy Ready
+    needs: test
+    runs-on: ubuntu-latest
+    if: github.ref == 'refs/heads/main' && github.event_name == 'push'
+
+    steps:
+    - name: Checkout code
+      uses: actions/checkout@v4
+
+    - name: Deploy ready notification
+      run: |
+        echo "✅ All tests passed on main branch"
+        echo "🚀 Ready for deployment"
+        echo "📦 Commit: ${{ github.sha }}"
